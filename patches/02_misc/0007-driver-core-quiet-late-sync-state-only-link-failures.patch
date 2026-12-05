@@ -1,0 +1,45 @@
+From 54d1d4ae9d746a789825588084051868197f26fd Mon Sep 17 00:00:00 2001
+From: John Clark <inindev@gmail.com>
+Date: Sat, 5 Dec 2026 11:52:36 -0500
+Subject: [PATCH 07/10] driver core: quiet late sync-state-only link failures
+
+A SYNC_STATE_ONLY link from an already-probed power controller to a
+regulator is refused because the consumer is past probe. On the
+NanoPC-T6 that is the RK806 (spi2.0) and FAN53555 (2-0042) domain
+supplies. Log that refusal at debug. Other link failures stay errors.
+
+Signed-off-by: John Clark <inindev@gmail.com>
+---
+ drivers/base/core.c | 16 ++++++++++++++--
+ 1 file changed, 14 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/base/core.c b/drivers/base/core.c
+index 9fd65a51f..1167d1782 100644
+--- a/drivers/base/core.c
++++ b/drivers/base/core.c
+@@ -2248,8 +2248,20 @@ static int fw_devlink_create_devlink(struct device *con,
+ 		}
+ 
+ 		if (con != sup_dev && !device_link_add(con, sup_dev, flags)) {
+-			dev_err(con, "Failed to create device link (0x%x) with supplier %s for %pfwf\n",
+-				flags, dev_name(sup_dev), link->consumer);
++			/*
++			 * A sync-state-only link is useless once the consumer has
++			 * probed. Child nodes such as power-domains are not
++			 * devices, so the already-bound parent is the consumer
++			 * and this refusal is expected.
++			 */
++			if ((flags & DL_FLAG_SYNC_STATE_ONLY) &&
++			    con->links.status != DL_DEV_NO_DRIVER &&
++			    con->links.status != DL_DEV_PROBING)
++				dev_dbg(con, "Skipping sync_state link (0x%x) to %s for %pfwf\n",
++					flags, dev_name(sup_dev), link->consumer);
++			else
++				dev_err(con, "Failed to create device link (0x%x) with supplier %s for %pfwf\n",
++					flags, dev_name(sup_dev), link->consumer);
+ 			ret = -EINVAL;
+ 		}
+ 
+-- 
+2.47.3
+

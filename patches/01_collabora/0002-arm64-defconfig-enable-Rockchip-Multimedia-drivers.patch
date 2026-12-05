@@ -1,7 +1,7 @@
-From 6b3992de06cd6eb79872436efbec30a15e11959e Mon Sep 17 00:00:00 2001
+From 39ffda6677c750db98b40ffe13f36d15ae620384 Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Sat, 10 Jan 2026 04:29:23 +0100
-Subject: [PATCH 002/137] arm64: defconfig: enable Rockchip Multimedia drivers
+Subject: [PATCH 002/120] arm64: defconfig: enable Rockchip Multimedia drivers
 
 Enable multimedia related drivers used by the Radxa ROCK 5B (used as an
 example, the config options are relevant for most Rockchip RK3588 and

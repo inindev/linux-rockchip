@@ -1,7 +1,7 @@
-From 466fcd58784846dbd64b4f030170206c8889ab59 Mon Sep 17 00:00:00 2001
+From 085e88f9b2c2c832bc13399b6874b8af200f65ad Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Tue, 24 Oct 2023 16:13:50 +0200
-Subject: [PATCH 004/137] clk: divider: Fix divisor masking on 64 bit platforms
+Subject: [PATCH 004/120] clk: divider: Fix divisor masking on 64 bit platforms
 
 The clock framework handles clock rates as "unsigned long", so u32 on
 32-bit architectures and u64 on 64-bit architectures.

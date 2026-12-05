@@ -1,7 +1,7 @@
-From 12230d28534304f1d8688f2082072a80e38457b8 Mon Sep 17 00:00:00 2001
+From b100889d4364e40a0ee517d710a15265f120cf11 Mon Sep 17 00:00:00 2001
 From: John Clark <inindev@gmail.com>
 Date: Mon, 5 May 2025 16:39:42 -0400
-Subject: [PATCH 2/6] arm64: dts: rockchip: add ethernet nodes to luckfox
+Subject: [PATCH 02/10] arm64: dts: rockchip: add ethernet nodes to luckfox
  omni3576
 
 Signed-off-by: John Clark <inindev@gmail.com>

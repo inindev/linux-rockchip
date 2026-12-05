@@ -1,7 +1,7 @@
-From 304eb15b1c6dc8669e576ab8da47334142efd8e4 Mon Sep 17 00:00:00 2001
+From 3af78de2a5c65ee099bfaa13232d97065fd98dcd Mon Sep 17 00:00:00 2001
 From: "Carsten Haitzler (Rasterman)" <raster@rasterman.com>
 Date: Tue, 6 Feb 2024 10:12:54 +0000
-Subject: [PATCH 008/137] arm64: dts: rockchip: Slow down EMMC a bit to keep IO
+Subject: [PATCH 008/120] arm64: dts: rockchip: Slow down EMMC a bit to keep IO
  stable
 
 This drops to hs200 mode and 150Mhz as this is actually stable across

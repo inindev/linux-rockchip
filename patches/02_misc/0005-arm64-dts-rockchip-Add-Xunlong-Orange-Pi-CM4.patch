@@ -1,7 +1,7 @@
-From 65378fbf420838508d5a73d090036ad1f45438a5 Mon Sep 17 00:00:00 2001
+From 9e3c885c5003c7e6dc5d54cfff0b341bd43212fd Mon Sep 17 00:00:00 2001
 From: John Clark <inindev@gmail.com>
 Date: Wed, 9 Sep 2026 22:02:48 -0400
-Subject: [PATCH 5/6] arm64: dts: rockchip: Add Xunlong Orange Pi CM4
+Subject: [PATCH 05/10] arm64: dts: rockchip: Add Xunlong Orange Pi CM4
 
 Signed-off-by: John Clark <inindev@gmail.com>
 ---

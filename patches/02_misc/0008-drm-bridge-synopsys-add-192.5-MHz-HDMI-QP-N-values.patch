@@ -1,0 +1,29 @@
+From fd3379c2ac32474123b57071a64452b7017bf913 Mon Sep 17 00:00:00 2001
+From: John Clark <inindev@gmail.com>
+Date: Sat, 5 Dec 2026 11:52:36 -0500
+Subject: [PATCH 08/10] drm/bridge: synopsys: add 192.5 MHz HDMI QP N values
+
+The 192.5 MHz pixel clock used on RK3588 HDMI is missing from the N
+table, so the driver warns and computes N dynamically. The exact
+values are 4096, 6048, and 6144 for 32, 44.1, and 48 kHz.
+
+Signed-off-by: John Clark <inindev@gmail.com>
+---
+ drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c b/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c
+index cfd1b18c0..c8fa64b90 100644
+--- a/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c
++++ b/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c
+@@ -92,6 +92,7 @@ static const struct dw_hdmi_audio_tmds_n {
+ 	{ .tmds = 148500000, .n_32k = 4096,  .n_44k1 = 6272,  .n_48k = 6144, },
+ 	{ .tmds = 154000000, .n_32k = 4096,  .n_44k1 = 5544,  .n_48k = 6144, },
+ 	{ .tmds = 162000000, .n_32k = 4096,  .n_44k1 = 5684,  .n_48k = 6144, },
++	{ .tmds = 192500000, .n_32k = 4096,  .n_44k1 = 6048,  .n_48k = 6144, },
+ 
+ 	/* For 297 MHz+ HDMI spec have some other rule for setting N */
+ 	{ .tmds = 297000000, .n_32k = 3073,  .n_44k1 = 4704,  .n_48k = 5120, },
+-- 
+2.47.3
+

@@ -1,0 +1,67 @@
+From dc90f3e7b7b5ddc747609fe2b8ce14924ea02ddf Mon Sep 17 00:00:00 2001
+From: John Clark <inindev@gmail.com>
+Date: Sat, 5 Dec 2026 11:52:36 -0500
+Subject: [PATCH 06/10] arm64: dts: rockchip: disable unused RK3588 secondary
+ codec cores
+
+The RGA, Hantro, and rkvdec drivers bind only the first core and
+return -ENODEV for the others. Those failed probes keep the power
+controller's sync_state pending and print "missing multi-core
+support". Disable the extra cores. The first core of each block
+stays enabled.
+
+Signed-off-by: John Clark <inindev@gmail.com>
+---
+ arch/arm64/boot/dts/rockchip/rk3588-base.dtsi | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/arch/arm64/boot/dts/rockchip/rk3588-base.dtsi b/arch/arm64/boot/dts/rockchip/rk3588-base.dtsi
+index a25e29030..a2b1eb09b 100644
+--- a/arch/arm64/boot/dts/rockchip/rk3588-base.dtsi
++++ b/arch/arm64/boot/dts/rockchip/rk3588-base.dtsi
+@@ -1294,6 +1294,8 @@ rga3_core1: rga@fdb70000 {
+ 		reset-names = "core", "axi", "ahb";
+ 		power-domains = <&power RK3588_PD_RGA31>;
+ 		iommus = <&rga3_1_mmu>;
++		/* The RGA driver binds only the first core. */
++		status = "disabled";
+ 	};
+ 
+ 	rga3_1_mmu: iommu@fdb70f00 {
+@@ -1345,6 +1347,8 @@ vepu121_1: video-codec@fdba4000 {
+ 		clock-names = "aclk", "hclk";
+ 		iommus = <&vepu121_1_mmu>;
+ 		power-domains = <&power RK3588_PD_VDPU>;
++		/* The Hantro driver binds only the first core. */
++		status = "disabled";
+ 	};
+ 
+ 	vepu121_1_mmu: iommu@fdba4800 {
+@@ -1365,6 +1369,7 @@ vepu121_2: video-codec@fdba8000 {
+ 		clock-names = "aclk", "hclk";
+ 		iommus = <&vepu121_2_mmu>;
+ 		power-domains = <&power RK3588_PD_VDPU>;
++		status = "disabled";
+ 	};
+ 
+ 	vepu121_2_mmu: iommu@fdba8800 {
+@@ -1385,6 +1390,7 @@ vepu121_3: video-codec@fdbac000 {
+ 		clock-names = "aclk", "hclk";
+ 		iommus = <&vepu121_3_mmu>;
+ 		power-domains = <&power RK3588_PD_VDPU>;
++		status = "disabled";
+ 	};
+ 
+ 	vepu121_3_mmu: iommu@fdbac800 {
+@@ -1449,6 +1455,8 @@ vdec1: video-codec@fdc40000 {
+ 			 <&cru SRST_RKVDEC1_CORE>, <&cru SRST_RKVDEC1_HEVC_CA>;
+ 		reset-names = "axi", "ahb", "cabac", "core", "hevc_cabac";
+ 		sram = <&vdec1_sram>;
++		/* The rkvdec driver binds only the first core. */
++		status = "disabled";
+ 	};
+ 
+ 	vdec1_mmu: iommu@fdc40700 {
+-- 
+2.47.3
+

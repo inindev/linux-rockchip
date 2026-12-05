@@ -1,7 +1,7 @@
-From a6905af8cecdaff66c7792b81f1e406c4f46ec8f Mon Sep 17 00:00:00 2001
+From 70913561a9caf954d1bd47363b43a006cd1497a8 Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Tue, 24 Oct 2023 18:09:57 +0200
-Subject: [PATCH 005/137] clk: composite: replace open-coded abs_diff()
+Subject: [PATCH 005/120] clk: composite: replace open-coded abs_diff()
 
 Replace the open coded abs_diff() with the existing helper function.
 

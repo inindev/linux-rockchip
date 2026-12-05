@@ -1,7 +1,7 @@
-From 44b58c1cc1712b01e6016d7f012fad69434526df Mon Sep 17 00:00:00 2001
+From 0ea9ed6c531e0a455477d42c9465c786ef70566e Mon Sep 17 00:00:00 2001
 From: Pan Chuang <panchuang@vivo.com>
 Date: Thu, 23 Jul 2026 21:16:37 +0800
-Subject: [PATCH 001/137] drm/bridge: synopsys: dw-dp: Remove redundant
+Subject: [PATCH 001/120] drm/bridge: synopsys: dw-dp: Remove redundant
  dev_err_probe()
 
 Since commit

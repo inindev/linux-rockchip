@@ -1,7 +1,7 @@
-From 0a9d937fe68eb3d64b124dbb72a732506546641f Mon Sep 17 00:00:00 2001
+From edc005b5c74fedef0216c2798172839e14c16dc5 Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Tue, 2 Jan 2024 09:39:11 +0100
-Subject: [PATCH 007/137] arm64: dts: rockchip: rk3588-evb1: improve PCIe
+Subject: [PATCH 007/120] arm64: dts: rockchip: rk3588-evb1: improve PCIe
  ethernet pin muxing
 
 Also describe wake signal PCIe pinmux for the onboard LAN card.

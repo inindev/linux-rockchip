@@ -1,0 +1,29 @@
+From c770d333dcbeb72b97f7f713e636c6080307935c Mon Sep 17 00:00:00 2001
+From: John Clark <inindev@gmail.com>
+Date: Sat, 5 Dec 2026 11:52:37 -0500
+Subject: [PATCH 09/10] ASoC: rockchip: i2s-tdm: initialize the I2S_XFER cache
+ entry
+
+I2S_XFER (0x1c) is readable and non-volatile and resets to 0. It was
+missing from the flat-cache defaults, so the first read warned.
+
+Signed-off-by: John Clark <inindev@gmail.com>
+---
+ sound/soc/rockchip/rockchip_i2s_tdm.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/sound/soc/rockchip/rockchip_i2s_tdm.c b/sound/soc/rockchip/rockchip_i2s_tdm.c
+index 5ef7f1097..610bf65d0 100644
+--- a/sound/soc/rockchip/rockchip_i2s_tdm.c
++++ b/sound/soc/rockchip/rockchip_i2s_tdm.c
+@@ -913,6 +913,7 @@ static const struct reg_default rockchip_i2s_tdm_reg_defaults[] = {
+ 	{0x08, 0x00001f1f},
+ 	{0x10, 0x001f0000},
+ 	{0x14, 0x01f00000},
++	{0x1c, 0x00000000},
+ 	{0x30, 0x00003eff},
+ 	{0x34, 0x00003eff},
+ 	{0x38, 0x00000707},
+-- 
+2.47.3
+
